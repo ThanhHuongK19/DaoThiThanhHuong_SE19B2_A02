@@ -1,0 +1,81 @@
+﻿<UserControl x:Class="DaoThiThanhHuongWPF.Views.AdminView.RoomsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DaoThiThanhHuongWPF.Views.AdminView"
+             xmlns:vm="clr-namespace:DaoThiThanhHuongWPF.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="{StaticResource LightBrush}"
+             d:DataContext="{d:DesignInstance Type=vm:RoomsViewModel, IsDesignTimeCreatable=True}">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" 
+                Background="{StaticResource GrayBrush}" 
+                CornerRadius="5" 
+                Padding="10" 
+                Margin="0,0,15,0"
+                VerticalAlignment="Center" Height="420">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Quản lý Phòng" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10" 
+                           Foreground="{StaticResource TextBrush}"/>
+
+                <Button Content="➕ Thêm Phòng" 
+                        Command="{Binding AddCommand}" 
+                        Width="150" Height="30"
+                        HorizontalAlignment="Left" 
+                        Margin="0,5"/>
+
+                <Button Content="✍️ Sửa" 
+                        Command="{Binding EditCommand}" 
+                        Width="150" Height="30"
+                        HorizontalAlignment="Left" 
+                        Margin="0,5"/>
+
+                <Button Content="🗑️ Xóa" 
+                        Command="{Binding DeleteCommand}" 
+                        Width="150" Height="30"
+                        HorizontalAlignment="Left" 
+                        Margin="0,5"/>
+
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                <TextBlock Text="Tìm kiếm:" Style="{StaticResource LabelStyle}" Margin="0,0,5,0"/>
+                <TextBox Width="250" 
+                         Text="{Binding Keyword, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Tìm kiếm theo Mã phòng hoặc Số phòng"/>
+            </StackPanel>
+
+            <DataGrid Grid.Row="1" 
+                      ItemsSource="{Binding Rooms}" 
+                      SelectedItem="{Binding SelectedRoom}"
+                      Padding="5">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding RoomID}" Width="60"/>
+                    <DataGridTextColumn Header="Số Phòng" Binding="{Binding RoomNumber}" Width="*"/>
+                    <DataGridTextColumn Header="Loại Phòng" Binding="{Binding RoomType.RoomTypeName}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Mô tả" Binding="{Binding RoomDescription}" Width="3*"/>
+                    <DataGridTextColumn Header="Sức chứa" Binding="{Binding RoomMaxCapacity}" Width="*"/>
+                    <DataGridTextColumn Header="Giá/Ngày" Binding="{Binding RoomPricePerDate, StringFormat='C'}" Width="1.5*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>

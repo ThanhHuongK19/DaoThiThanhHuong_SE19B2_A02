@@ -1,0 +1,49 @@
+﻿<UserControl x:Class="DaoThiThanhHuongWPF.Views.CustomerView.ProfileView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DaoThiThanhHuongWPF.Views.AdminView"
+             mc:Ignorable="d"
+             Background="{StaticResource LightBrush}" d:DesignWidth="400" Height="482">
+
+    <Border Background="{StaticResource GrayBrush}" 
+            CornerRadius="10" 
+            Padding="20" 
+            Width="350" 
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Top" 
+            Margin="20">
+
+        <StackPanel Orientation="Vertical">
+
+            <TextBlock Text="Thông tin Cá nhân" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="{StaticResource TextBrush}" 
+                       Margin="0,0,0,15"/>
+
+            <TextBlock Text="Họ &amp; Tên:" Style="{StaticResource LabelStyle}"/>
+            <TextBox Text="{Binding Entity.CustomerFullName}"/>
+
+            <TextBlock Text="Điện thoại:" Style="{StaticResource LabelStyle}"/>
+            <TextBox Text="{Binding Entity.Telephone}"/>
+
+            <TextBlock Text="Email:" Style="{StaticResource LabelStyle}"/>
+            <TextBox Text="{Binding Entity.EmailAddress}"/>
+
+            <TextBlock Text="Ngày sinh:" Style="{StaticResource LabelStyle}"/>
+            <DatePicker SelectedDate="{Binding Entity.CustomerBirthday}"/>
+
+            <TextBlock Text="Mật khẩu mới:" Style="{StaticResource LabelStyle}"/>
+            <PasswordBox x:Name="txtPassword"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                <Button Content="💾 Lưu Profile" 
+                        Width="120" 
+                        Command="{Binding SaveCommand}" 
+                        Height="30"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

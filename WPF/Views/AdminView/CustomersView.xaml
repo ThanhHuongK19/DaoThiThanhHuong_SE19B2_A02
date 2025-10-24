@@ -1,0 +1,78 @@
+﻿<UserControl x:Class="DaoThiThanhHuongWPF.Views.AdminView.CustomersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:DaoThiThanhHuongWPF.Views.AdminView"
+             xmlns:vmodel="clr-namespace:DaoThiThanhHuongWPF.ViewModels"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Background="{StaticResource LightBrush}"
+             d:DataContext="{d:DesignInstance Type=vmodel:CustomersViewModel, IsDesignTimeCreatable=True}">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" 
+                Background="{StaticResource GrayBrush}" 
+                CornerRadius="5" 
+                Padding="10" 
+                Margin="0,0,15,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,10" 
+                           Foreground="{StaticResource TextBrush}" Text="Menu"/>
+                <Button Content="➕ Thêm Khách hàng " 
+                        Command="{Binding AddCommand}" 
+                        Width="150" Height="30"
+                        Margin="0,10"
+                        />
+
+                <Button Content="✍️ Sửa" 
+                        Command="{Binding EditCommand}" 
+                        Width="150" Height="30"
+                        HorizontalAlignment="Left" 
+                        Margin="0,10" Click="Button_Click_1"/>
+
+                <Button Content="🗑️ Xóa" 
+                        Command="{Binding DeleteCommand}" 
+                        Width="150" Height="30"
+                        HorizontalAlignment="Left" 
+                        Margin="0,10"/>
+
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                <TextBlock Text="Tìm kiếm:" Style="{StaticResource LabelStyle}" Margin="0,0,5,0"/>
+                <TextBox Width="250" 
+                         Text="{Binding Keyword, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Tìm kiếm theo Tên, Email, SĐT"/>
+            </StackPanel>
+
+            <DataGrid Grid.Row="1" 
+                      ItemsSource="{Binding Customers}" 
+                      SelectedItem="{Binding SelectedCustomer}"
+                      Padding="5">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding CustomerID}" Width="60"/>
+                    <DataGridTextColumn Header="Họ &amp; Tên" Binding="{Binding CustomerFullName}" Width="2*"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding EmailAddress}" Width="3*"/>
+                    <DataGridTextColumn Header="Điện thoại" Binding="{Binding Telephone}" Width="1.5*"/>
+                    <DataGridTextColumn Header="Ngày sinh" Binding="{Binding CustomerBirthday, StringFormat='dd/MM/yyyy'}" Width="1.5*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</UserControl>
